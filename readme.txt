@@ -4,7 +4,7 @@ Tags: image optimization, webp, avif, compression, media library
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,10 @@ Yes. When backups are enabled, you can restore any image from the Media Library 
 2. Configuration tab with compression, WebP/AVIF, delivery, and schedule settings.
 
 == Changelog ==
+
+= 1.0.1 =
+* Added WooCommerce product long/short description (`post_content` / `post_excerpt`) and gallery image detection.
+* Added Upload Filename Shortener, About tab, backup size display, and redesigned AJAX dashboard.
 
 = 1.0.0 =
 * Initial release.

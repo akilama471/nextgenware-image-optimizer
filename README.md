@@ -2,7 +2,7 @@
 
 **100% Free, Open-Source, Self-Hosted WordPress Image Optimization Plugin**
 
-- **Version:** `1.0.0`
+- **Version:** `1.0.1`
 - **Requires PHP:** `8.2+`
 - **Requires WordPress:** `6.2+`
 - **License:** GPL-2.0-or-later
