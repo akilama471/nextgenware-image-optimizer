@@ -64,8 +64,8 @@ class SettingsPage {
 
 		add_submenu_page(
 			$parent_slug,
-			__( 'NexImage Optimizer', 'neximage-optimizer' ),
-			__( 'NexImage Optimizer', 'neximage-optimizer' ),
+			__( 'Image Optimizer', 'neximage-optimizer' ),
+			__( 'Image Optimizer', 'neximage-optimizer' ),
 			'manage_options',
 			'neximage-optimizer',
 			array( $this, 'render_page' )
@@ -643,34 +643,26 @@ class SettingsPage {
 			</div>
 
 			<div id="neximage-tab-about" class="neximage-tab-panel" style="<?php echo 'about' === $active_tab ? '' : 'display:none;'; ?>">
-				<div class="card" style="padding:16px 20px;max-width:720px;">
-					<h2 style="margin-top:0;"><?php esc_html_e( 'About NexImage Optimizer', 'neximage-optimizer' ); ?></h2>
-					<table class="form-table" role="presentation">
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Plugin Name', 'neximage-optimizer' ); ?></th>
-							<td><strong><?php esc_html_e( 'NexImage Optimizer', 'neximage-optimizer' ); ?></strong></td>
-						</tr>
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Version', 'neximage-optimizer' ); ?></th>
-							<td><?php echo esc_html( NEXIMAGE_VERSION ); ?></td>
-						</tr>
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Developer Name', 'neximage-optimizer' ); ?></th>
-							<td>H.G Akila Madhushanka</td>
-						</tr>
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Developer Portfolio', 'neximage-optimizer' ); ?></th>
-							<td><a href="<?php echo esc_url( 'https://akilama471.github.io' ); ?>" target="_blank" rel="noopener noreferrer">akilama471.github.io</a></td>
-						</tr>
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Developer Email', 'neximage-optimizer' ); ?></th>
-							<td><a href="<?php echo esc_url( 'mailto:developer.akila5@gmail.com' ); ?>">developer.akila5@gmail.com</a></td>
-						</tr>
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Why This Plugin Was Created', 'neximage-optimizer' ); ?></th>
-							<td><?php esc_html_e( 'I wanted to create a 100% free and open-source plugin that gives everyone the features of premium/pro image optimization plugins—without paid subscriptions, cloud lock-in, or external APIs.', 'neximage-optimizer' ); ?></td>
-						</tr>
+				<div style="max-width:720px;">
+					<h2><?php echo esc_html( sprintf( 'Nextgenware Image Optimizer v%s', NEXIMAGE_VERSION ) ); ?></h2>
+					<p class="description"><?php esc_html_e( '100% Free & Open-Source Self-Hosted WordPress Image Optimization Plugin.', 'neximage-optimizer' ); ?></p>
+
+					<table class="widefat striped" style="margin:16px 0;">
+						<tbody>
+							<tr><th><?php esc_html_e( 'Plugin Name', 'neximage-optimizer' ); ?></th><td>Nextgenware Image Optimizer</td></tr>
+							<tr><th><?php esc_html_e( 'Version', 'neximage-optimizer' ); ?></th><td><?php echo esc_html( NEXIMAGE_VERSION ); ?></td></tr>
+							<tr><th><?php esc_html_e( 'Developer', 'neximage-optimizer' ); ?></th><td>H.G Akila Madhushanka</td></tr>
+							<tr><th><?php esc_html_e( 'Portfolio', 'neximage-optimizer' ); ?></th><td><a href="https://akilama471.github.io" target="_blank" rel="noopener noreferrer">akilama471.github.io</a></td></tr>
+							<tr><th><?php esc_html_e( 'GitHub', 'neximage-optimizer' ); ?></th><td><a href="https://github.com/akilama471" target="_blank" rel="noopener noreferrer">https://github.com/akilama471</a></td></tr>
+							<tr><th><?php esc_html_e( 'Email', 'neximage-optimizer' ); ?></th><td><a href="mailto:developer.akila5@gmail.com">developer.akila5@gmail.com</a></td></tr>
+							<tr><th><?php esc_html_e( 'Organization', 'neximage-optimizer' ); ?></th><td>Nextgenware</td></tr>
+							<tr><th><?php esc_html_e( 'Organization Website', 'neximage-optimizer' ); ?></th><td><a href="https://nextgenware.lk" target="_blank" rel="noopener noreferrer">https://nextgenware.lk</a></td></tr>
+							<tr><th><?php esc_html_e( 'License', 'neximage-optimizer' ); ?></th><td>GNU GPLv3</td></tr>
+						</tbody>
 					</table>
+
+					<h3><?php esc_html_e( 'Why This Plugin Was Created', 'neximage-optimizer' ); ?></h3>
+					<p><?php esc_html_e( 'I wanted to create a 100% free and open-source plugin that gives everyone the features of premium/pro image optimization plugins—without paid subscriptions, cloud lock-in, or external APIs.', 'neximage-optimizer' ); ?></p>
 				</div>
 			</div>
 		</div>
