@@ -186,6 +186,30 @@ class QueueWorker {
 					}
 				}
 			}
+
+			// 3. Images embedded in product long description (post_content) & short description (post_excerpt).
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$contents = $wpdb->get_results( $wpdb->prepare( "SELECT post_content, post_excerpt FROM {$wpdb->posts} WHERE ID IN ({$placeholders})", ...$product_ids ) );
+			foreach ( (array) $contents as $row ) {
+				$text = (string) $row->post_content . "\n" . (string) $row->post_excerpt;
+				if ( '' === trim( $text ) ) {
+					continue;
+				}
+				if ( preg_match_all( '/wp-image-(\d+)/i', $text, $class_matches ) ) {
+					foreach ( $class_matches[1] as $cid ) {
+						$ids[] = absint( $cid );
+					}
+				}
+				if ( preg_match_all( '/<img[^>]+src=["\']([^"\']+)["\']/i', $text, $src_matches ) ) {
+					foreach ( $src_matches[1] as $src ) {
+						$clean_src = preg_replace( '/-\d+x\d+(?=\.[a-z0-9]+$)/i', '', $src );
+						$att_id    = attachment_url_to_postid( (string) $clean_src );
+						if ( $att_id > 0 ) {
+							$ids[] = $att_id;
+						}
+					}
+				}
+			}
 		}
 
 		// 3. WooCommerce Product Category (product_cat) and Brand (product_brand) thumbnails.
